@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#232426">
+<title>SNDCLUBHOUSE® — SNPDRNK VIRTUAL COLLECTIVE®</title>
+<meta name="description" content="SNDCLUBHOUSE is the hangout room of SNPDRNK VIRTUAL COLLECTIVE®.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#232426; --deep:#121314; --mute:#8b8c8f;
+  --collage:url("images/collage.jpg");
+  --logo:url("images/logo.webp");
+  --wide:"Archivo","Arial Black",Impact,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --black:"UnifrakturCook","Old English Text MT",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--char);color:#fff;font:400 15px/1.6 var(--mono);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--collage) center/cover;filter:invert(1) grayscale(1);opacity:.07;pointer-events:none}
+main{position:relative}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:18px clamp(16px,3vw,40px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.nav a{pointer-events:auto;text-decoration:none}
+.logo{font:900 clamp(15px,1.6vw,20px)/.98 var(--wide);font-stretch:125%;text-transform:uppercase}
+.nav ul{list-style:none;padding:0;display:flex;gap:clamp(14px,2.4vw,34px);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.nav li a{display:block;padding:6px 0;border-bottom:2px solid transparent}
+.nav li a:hover{border-color:currentColor}
+
+section{padding:clamp(72px,10vw,140px) clamp(16px,4vw,56px)}
+section+section{padding-top:0}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2{font:700 clamp(52px,7.5vw,92px)/1 var(--black);text-align:center}
+.sub{margin-top:14px;text-align:center;font-size:12px;color:var(--mute)}
+
+/* Enter: sparkling logo + button */
+.enter{padding-top:clamp(110px,12vw,150px);text-align:center;background:radial-gradient(ellipse 48% 38% at 50% 40%,rgba(255,255,255,.1),transparent 70%)}
+.logo-art{position:relative;width:min(88vw,640px,60svh);aspect-ratio:1;margin:0 auto;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 10px 40px rgba(255,255,255,.12))}
+.logo-art::after{content:"";position:absolute;inset:0;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) 150% 0/250% 100% no-repeat;animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%{background-position:150% 0}55%,100%{background-position:-150% 0}}
+.st{position:absolute;z-index:1;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);opacity:0;filter:drop-shadow(0 0 6px #fff);animation:tw 2.8s ease-in-out var(--d) infinite}
+.st i{display:block;height:100%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.3) rotate(90deg)}}
+.pill{display:inline-flex;align-items:center;gap:22px;margin-top:clamp(24px,4vw,40px);background:#fff;color:#000;border-radius:99px;padding:8px 8px 8px 34px;font:700 14px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.pill i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;font-style:normal;font-size:18px;transition:transform .25s}
+.pill:hover i{transform:rotate(45deg)}
+
+/* Upcoming events: the list itself is edited in events.js */
+.events ul{list-style:none;padding:0;max-width:1000px;margin:48px auto 0;display:grid;gap:14px}
+.ev{position:relative;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px clamp(18px,3vw,32px);border-radius:26px;background:var(--deep)}
+.ev::before{content:"";position:absolute;inset:0;background:var(--img,var(--collage)) var(--pos,50% 50%)/var(--zoom,260%) no-repeat;filter:grayscale(1) brightness(.6) blur(6px);transform:scale(1.12);transition:filter .5s,transform .5s}
+.ev::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.1) 70%)}
+.ev:hover::before{filter:grayscale(1) brightness(.85) blur(3px);transform:scale(1.16)}
+.ev>*{position:relative;z-index:1}
+.day{font:900 clamp(26px,4vw,44px)/1 var(--wide);font-stretch:125%;text-transform:uppercase}
+.nm{margin-top:8px;font:700 clamp(15px,1.8vw,20px) var(--wide);font-stretch:112%}
+.tm{background:#fff;color:#000;border-radius:99px;padding:6px 16px;font-weight:700;font-size:13px;letter-spacing:.08em}
+
+/* Photo album: photos stand angled like books on a shelf and open when touched.
+   To add a photo, copy a <figure class="ph"> and change its <img> */
+.album{position:relative;z-index:1;isolation:isolate;max-width:1100px;margin:40px auto 0;touch-action:pan-y}
+.ph{position:absolute;top:50%;left:0;margin:0;overflow:hidden;background:var(--deep);cursor:pointer;box-shadow:-8px 10px 24px rgba(0,0,0,.6);transform:translateY(-50%) perspective(900px) rotateY(48deg);transition:left .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),filter .4s;filter:brightness(.85)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.open{transform:translateY(-50%) perspective(900px) rotateY(0deg);filter:none;box-shadow:0 18px 50px rgba(0,0,0,.8)}
+
+/* Compact "back to collective" footer */
+footer{padding:12px 0 76px;position:relative;overflow:hidden}
+.ticker{overflow:hidden;background:#fff;color:#000;transform:rotate(-1.2deg) scale(1.02);padding:4px 0;white-space:nowrap}
+.ticker div{display:inline-flex;animation:run 22s linear infinite}
+.ticker span{font:900 10px var(--wide);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;padding-right:20px}
+@keyframes run{to{transform:translateX(-50%)}}
+.back{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 32px);max-width:600px;margin:26px auto 0;padding:16px clamp(16px,3vw,28px);border:1px solid #fff;border-radius:22px;text-decoration:none;background:linear-gradient(#fff,#fff) bottom/100% 0 no-repeat;transition:background-size .35s,color .35s}
+.back:hover,.back:focus-visible{background-size:100% 100%;color:#000}
+.back small{display:block;font:700 9px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.back strong{display:block;margin-top:5px;font:900 clamp(14px,4vw,28px)/1.05 var(--wide);font-stretch:125%;text-transform:uppercase}
+.back i{flex:none;display:grid;place-items:center;width:clamp(40px,6vw,52px);aspect-ratio:1;border-radius:50%;background:#fff;color:#000;font:400 22px/1 var(--mono);font-style:normal;transition:transform .35s,background .35s,color .35s;animation:nudge 1.6s ease-in-out infinite}
+.back:hover i,.back:focus-visible i{background:#000;color:#fff;transform:rotate(-45deg);animation:none}
+@keyframes nudge{50%{translate:-6px 0}}
+.copy{margin-top:18px;text-align:center;font-size:10px;letter-spacing:.08em;color:var(--mute);padding:0 16px}
+
+/* Page fade in / fade out */
+.veil{position:fixed;inset:0;z-index:100;background:var(--char);pointer-events:none;animation:veil-in 1.1s ease .15s forwards}
+.veil.out{animation:veil-out .6s ease forwards}
+@keyframes veil-in{to{opacity:0;visibility:hidden}}
+@keyframes veil-out{from{opacity:0}to{opacity:1}}
+
+@media(max-width:760px){
+  .nav{flex-direction:column;gap:10px}
+  .nav ul{gap:14px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.veil{display:none}}
+
+/* Music player: small, drag it anywhere */
+.player{position:fixed;z-index:30;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:230px;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;background:#fff;color:#000;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.player.drag{cursor:grabbing}
+.pl-grip{flex:none;width:14px;height:34px;padding:0;margin-right:-2px;border:0;background:radial-gradient(circle,#999 1.5px,transparent 2px) center/6px 6px;cursor:inherit}
+.pl-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:#000;color:#fff;cursor:pointer}
+.pl-btn:disabled{opacity:.4;cursor:default}
+.pl-btn svg{width:13px;height:13px;fill:currentColor}
+.pl-btn .i-pause,.player.on .i-play{display:none}
+.player.on .i-pause{display:block}
+.pl-body{flex:1;min-width:0}
+.pl-title{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 9px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.pl-row{display:flex;align-items:center;gap:5px;font:400 9px var(--mono);font-variant-numeric:tabular-nums}
+.pl-seek{--p:0%;flex:1;min-width:0;height:20px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+.pl-seek:disabled{cursor:default}
+.pl-seek::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,#000 var(--p),#d4d4d6 var(--p))}
+.pl-seek::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;background:#000}
+.pl-seek::-moz-range-track{height:3px;border-radius:3px;background:#d4d4d6}
+.pl-seek::-moz-range-progress{height:3px;border-radius:3px;background:#000}
+.pl-seek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#000}
+.player :focus-visible{outline-color:#000;outline-offset:1px}
+/* SoundCloud widget: off screen, shown only if the browser refuses to start it from our button */
+#sc{position:fixed;z-index:30;left:-9999px;bottom:96px;width:min(520px,calc(100% - 24px));height:166px;border:0;border-radius:16px}
+#sc.show{left:50%;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="#home">SND<br>CLUBHOUSE®</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="https://snpdrnkvirtual.online">Home</a></li>
+    <li><a href="https://about.snpdrnkvirtual.online">About</a></li>
+    <li><a href="https://partners.snpdrnkvirtual.online">Partners</a></li>
+    <li><a href="https://join.snpdrnkvirtual.online">Join Us</a></li>
+  </ul></nav>
+</header>
+
+<main>
+  <section class="enter" id="home">
+    <h1 class="sr">SND CLUBHOUSE</h1>
+    <div class="logo-art" role="img" aria-label="SND Club House logo"></div>
+    <a class="pill" href="https://www.roblox.com/games/99114271706477/SND-CLUBHOUSE" target="_blank" rel="noopener">Enter <i>↗</i></a>
+  </section>
+
+  <section class="events" id="events">
+    <h2>Upcoming Events</h2>
+    <p class="sub">Times in WIB (UTC+7)</p>
+    <!-- To change the schedule, edit events.js (not this file) -->
+    <ul id="event-list"><li class="ev"><div><div class="nm">Schedule coming soon</div></div></li></ul>
+  </section>
+
+  <section class="gallery" id="album">
+    <h2>Photo Album</h2>
+    <p class="sub">Touch a photo to open it</p>
+        <div class="album">
+      <figure class="ph wide"><img src="images/foto-1.jpg" alt="Crowd walking toward the dance floor under pink neon lights" loading="lazy" decoding="async"></figure>
+      <figure class="ph"><img src="images/foto-2.jpg" alt="Two avatars facing each other at the bar" loading="lazy" decoding="async"></figure>
+      <figure class="ph"><img src="images/foto-3.jpg" alt="Two avatars at the club entrance under a green neon sign" loading="lazy" decoding="async"></figure>
+      <figure class="ph"><img src="images/foto-4.jpg" alt="DJ avatar mixing at the decks" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="ticker" aria-hidden="true"><div><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span><span>Back to SNPDRNK Virtual Collective® ✦</span></div></div>
+  <a class="back" href="https://snpdrnkvirtual.online">
+    <span><small>Had fun? Head back to</small><strong>SNPDRNK Virtual<br>Collective®</strong></span>
+    <i aria-hidden="true">←</i>
+  </a>
+  <p class="copy">SNDCLUBHOUSE® · clubhouse.snpdrnkvirtual.online</p>
+</footer>
+
+<div class="player">
+  <button class="pl-grip" type="button" aria-label="Move music player (drag, or use arrow keys)"></button>
+  <button class="pl-btn" type="button" aria-label="Play music" disabled>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+  <div class="pl-body">
+    <a class="pl-title" href="https://soundcloud.com/snapdrunkboys/snpdrnkboy-nando-snapdrunk" target="_blank" rel="noopener">snpdrnkboy, nando - snapdrunk · SoundCloud</a>
+    <div class="pl-row">
+      <span class="pl-cur">0:00</span>
+      <input class="pl-seek" type="range" min="0" max="0" step="1000" value="0" aria-label="Song position" disabled>
+      <span class="pl-dur">0:00</span>
+    </div>
+  </div>
+</div>
+<iframe id="sc" title="SoundCloud player" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fsnapdrunkboys%2Fsnpdrnkboy-nando-snapdrunk&amp;auto_play=true&amp;buying=false&amp;sharing=false&amp;download=false&amp;show_comments=false&amp;show_teaser=false&amp;visual=false"></iframe>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script src="events.js"></script>
+<script>
+const art=document.querySelector('.logo-art');
+[[27,22],[50,15],[76,14],[90,32],[18,50],[55,47],[82,52],[10,76],[30,75],[47,80],[64,78],[88,74],[38,38],[70,36]].forEach(([x,y],i)=>{
+  const b=document.createElement('b');b.className='st';
+  b.style.cssText=`--x:${x}%;--y:${y}%;--s:${16+(i*7)%20}px;--d:${((i*0.73)%3.2).toFixed(2)}s`;
+  b.innerHTML='<i></i>';art.append(b);
+});
+
+// Music player (SoundCloud Widget API)
+(()=>{
+  const $=s=>document.querySelector(s);
+  const box=$('.player'),btn=$('.pl-btn'),seek=$('.pl-seek'),cur=$('.pl-cur'),dur=$('.pl-dur'),title=$('.pl-title'),frame=$('#sc');
+  const fail=()=>{title.textContent='Music unavailable · open on SoundCloud';};
+  if(!window.SC){fail();return;}
+  const w=SC.Widget(frame),E=SC.Widget.Events;
+  let ready=false,playing=false,wantPlay=true,dragging=false;
+  const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+  const paint=ms=>{cur.textContent=fmt(ms);seek.style.setProperty('--p',(seek.max>0?ms/seek.max*100:0)+'%');seek.setAttribute('aria-valuetext',fmt(ms));};
+  const setPlaying=on=>{playing=on;box.classList.toggle('on',on);btn.setAttribute('aria-label',on?'Pause music':'Play music');};
+  const timer=setTimeout(fail,15000);
+
+  w.bind(E.READY,()=>{
+    clearTimeout(timer);ready=true;btn.disabled=false;
+    w.getCurrentSound(s=>{if(s&&s.title)title.textContent=s.title+' · SoundCloud';});
+    w.getDuration(d=>{seek.max=d;seek.disabled=false;dur.textContent=fmt(d);});
+    if(wantPlay)w.play();
+  });
+  w.bind(E.PLAY,()=>{setPlaying(true);frame.classList.remove('show');stopWaiting();if(!wantPlay){wantPlay=true;}});
+  w.bind(E.PAUSE,()=>setPlaying(false));
+  w.bind(E.FINISH,()=>{w.seekTo(0);w.play();}); // loop
+  w.bind(E.PLAY_PROGRESS,e=>{if(!dragging){seek.value=e.currentPosition;paint(e.currentPosition);}});
+  w.bind(E.ERROR,fail);
+
+  btn.addEventListener('click',()=>{
+    if(playing){wantPlay=false;stopWaiting();w.pause();return;}
+    wantPlay=true;w.play();
+    // Some phones only allow a tap on SoundCloud's own player the first time
+    setTimeout(()=>{if(wantPlay&&!playing)frame.classList.add('show');},2500);
+  });
+
+  seek.addEventListener('input',()=>{dragging=true;paint(+seek.value);});
+  seek.addEventListener('change',()=>{w.seekTo(+seek.value);dragging=false;});
+  ['pointerup','pointercancel','blur'].forEach(t=>seek.addEventListener(t,()=>setTimeout(()=>{dragging=false;},0)));
+
+  // Browsers block autoplay with sound, so also start on the first tap, click or key press
+  const gestures=['click','touchend','keydown'];
+  function kick(e){
+    if(!ready||!wantPlay||playing)return;
+    if(e.target.closest&&e.target.closest('.player,a'))return;
+    w.play();
+  }
+  function stopWaiting(){gestures.forEach(t=>document.removeEventListener(t,kick));}
+  gestures.forEach(t=>document.addEventListener(t,kick));
+})();
+
+// Upcoming events, read from events.js
+(()=>{
+  const list=document.getElementById('event-list');
+  const events=(window.EVENTS||[]).filter(Boolean);
+  if(!events.length)return;
+  const spots=['15% 20%','85% 35%','45% 80%','70% 70%'];
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
+  list.replaceChildren(...events.map((ev,i)=>{
+    const li=el('li','ev'),info=el('div','');
+    if(ev.foto){li.style.setProperty('--img',`url(${JSON.stringify(String(ev.foto))})`);li.style.setProperty('--zoom','cover');}
+    else li.style.setProperty('--pos',spots[i%spots.length]);
+    info.append(el('div','day',ev.hari),el('div','nm',ev.acara));
+    li.append(info);
+    if(ev.jam)li.append(el('span','tm',ev.jam));
+    return li;
+  }));
+})();
+
+// Photo album: angled photos in a row; the one under the cursor opens in full
+(()=>{
+  const album=document.querySelector('.album'),originals=[...album.querySelectorAll('.ph')];
+  const MIN=innerWidth<600?8:12; // with fewer photos than this, they repeat so the row looks full
+  const COS=Math.cos(48*Math.PI/180);
+  originals.forEach((p,i)=>{
+    p.tabIndex=0;p.setAttribute('role','button');
+    p.setAttribute('aria-label','Open photo: '+p.querySelector('img').alt);
+    p.addEventListener('focus',()=>{if(p.matches(':focus-visible'))open(i);});
+    p.addEventListener('blur',()=>open(null));
+  });
+  for(let i=originals.length;originals.length&&i<MIN;i++){
+    const copy=originals[i%originals.length].cloneNode(true);
+    copy.removeAttribute('tabindex');copy.removeAttribute('role');copy.setAttribute('aria-hidden','true');
+    album.append(copy);
+  }
+  const pics=[...album.querySelectorAll('.ph')],n=pics.length;
+  let active=null,shown=false,g={};
+
+  function measure(){
+    const W=album.clientWidth,narrow=W<600;
+    const H=narrow?260:Math.max(280,Math.min(420,W*.38)),h=H*.84,w=h*.66,vis=w*COS;
+    g={W,H,h,w,vis,narrow,step:(W-vis)/Math.max(1,n-1)};
+    album.style.height=H+'px';
+  }
+  // size of an opened photo (never cropped)
+  function openSize(i){
+    const ratio=pics[i].classList.contains('wide')?1716/917:3/2;
+    const w=Math.min(g.h*1.5,g.narrow?g.W:g.W*.66); // same width for all, so the row stays steady
+    return {w,h:w/ratio};
+  }
+  // where the opened photo starts, and the space between the others
+  function opened(i){
+    const o=openSize(i);
+    if(g.narrow)return {...o,left:(g.W-o.w)/2,step:g.step};
+    const step=Math.max(4,(g.W-o.w-g.vis)/Math.max(1,n-2));
+    return {...o,left:i*step,step};
+  }
+  function draw(){
+    const a=active,o=a===null?null:opened(a);
+    pics.forEach((p,i)=>{
+      let w=g.w,h=g.h,left;
+      if(i===a){w=o.w;h=o.h;left=o.left;}
+      else{
+        let x=i*g.step;
+        if(o&&!g.narrow)x=i<a?i*o.step:o.left+o.w+(i-a-1)*o.step;
+        left=x+g.vis/2-g.w/2;
+      }
+      if(!shown)left=(g.W-w)/2; // one closed stack until the album is scrolled into view
+      p.classList.toggle('open',i===a);
+      p.style.width=w+'px';p.style.height=h+'px';p.style.left=left+'px';
+      p.style.zIndex=a===null?i+1:i===a?n+1:n-Math.abs(i-a);
+    });
+  }
+  function open(i){if(i!==active){active=i;draw();}}
+
+  // which photo is the cursor touching? worked out from positions so it never flickers
+  function pick(x){
+    const clamp=i=>Math.max(0,Math.min(n-1,Math.floor(i)));
+    if(active===null||g.narrow)return clamp(x/g.step);
+    const o=opened(active);
+    if(x>=o.left&&x<=o.left+o.w)return active;
+    return x<o.left?clamp(x/o.step):clamp(active+1+(x-o.left-o.w)/o.step);
+  }
+  let pointer='mouse';
+  album.addEventListener('pointerdown',e=>{pointer=e.pointerType;});
+  album.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')open(pick(e.clientX-album.getBoundingClientRect().left));});
+  album.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')open(null);});
+  // phones: tap to open, tap again or elsewhere to close
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.player'))return;
+    const i=pics.indexOf(e.target.closest('.ph'));
+    if(i<0)open(null);
+    else if(pointer!=='mouse')open(i===active?null:i);
+  });
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape')return open(null);
+    const i=originals.indexOf(e.target);
+    if(i>=0&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(i===active?null:i);}
+  });
+
+  let width=0;
+  new ResizeObserver(()=>{if(album.clientWidth!==width){width=album.clientWidth;measure();draw();}}).observe(album);
+  const reveal=()=>{shown=true;measure();draw();};
+  if(!('IntersectionObserver' in window))return reveal();
+  const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){seen.disconnect();setTimeout(reveal,250);}},{rootMargin:'0px 0px -20% 0px'});
+  seen.observe(album);
+})();
+
+// Drag the music player
+(()=>{
+  const box=document.querySelector('.player'),grip=box.querySelector('.pl-grip');
+  let start=null,moved=false;
+  function place(x,y){
+    const W=document.documentElement.clientWidth,H=innerHeight;
+    x=Math.max(6,Math.min(x,W-box.offsetWidth-6));
+    y=Math.max(6,Math.min(y,H-box.offsetHeight-6));
+    Object.assign(box.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'});
+  }
+  const save=()=>{try{localStorage.setItem('snd-player',JSON.stringify([box.offsetLeft,box.offsetTop]));}catch(e){}};
+  try{const p=JSON.parse(localStorage.getItem('snd-player'));if(p)place(p[0],p[1]);}catch(e){}
+  box.addEventListener('pointerdown',e=>{
+    moved=false;
+    if(e.button!==0||e.target.closest('.pl-btn,.pl-seek'))return;
+    start={x:e.clientX,y:e.clientY,left:box.offsetLeft,top:box.offsetTop,id:e.pointerId};
+  });
+  addEventListener('pointermove',e=>{
+    if(!start||e.pointerId!==start.id)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(!moved&&Math.hypot(dx,dy)<5)return;
+    moved=true;box.classList.add('drag');
+    place(start.left+dx,start.top+dy);
+  });
+  const end=()=>{if(start&&moved)save();start=null;box.classList.remove('drag');};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  // dragging by the title must not open SoundCloud
+  box.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
+  box.addEventListener('dragstart',e=>e.preventDefault());
+  grip.addEventListener('keydown',e=>{
+    const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+    if(!d)return;
+    e.preventDefault();place(box.offsetLeft+d[0],box.offsetTop+d[1]);save();
+  });
+  addEventListener('resize',()=>{if(box.style.left)place(box.offsetLeft,box.offsetTop);});
+})();
+
+// Fade out before leaving through a link (fade in is pure CSS)
+(()=>{
+  const veil=document.querySelector('.veil');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target==='_blank'||a.getAttribute('href').startsWith('#'))return;
+    e.preventDefault();veil.classList.add('out');
+    setTimeout(()=>{location.href=a.href;},600);
+  });
+  addEventListener('pageshow',e=>{if(e.persisted)veil.classList.remove('out');});
+})();
+</script>
+</body>
+</html>
