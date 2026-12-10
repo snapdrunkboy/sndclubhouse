@@ -21,9 +21,9 @@
 
 window.EVENTS = [
 
-  { hari: "Friday",        acara: "Open Hangout",        jam: "20:00", foto: "" },
-  { hari: "Saturday",      acara: "Fit Check Night",     jam: "21:00", foto: "" },
-  { hari: "Sunday",        acara: "Chill Session",       jam: "19:00", foto: "" },
-  { hari: "Last Saturday", acara: "Collective Takeover", jam: "22:00", foto: "" },
+  { hari: "Ladies Night",        acara: "tba",        jam: "tba", foto: "" },
+  { hari: "Party mix",      acara: "tba",     jam: "tba", foto: "" },
+  { hari: "hip hop mixtape",        acara: "tba",       jam: "tba", foto: "" },
+  { hari: "party mix", acara: "tba", jam: "tba", foto: "" },
 
 ];
