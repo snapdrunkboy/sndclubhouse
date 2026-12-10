@@ -21,9 +21,9 @@
 
 window.EVENTS = [
 
-  { hari: "Ladies Night",        acara: "TBA",        jam: "TBA", foto: "" },
-  { hari: "Party mix",      acara: "TBA",     jam: "TBA", foto: "" },
-  { hari: "hip hop mixtape",        acara: "TBA",       jam: "TBA", foto: "" },
-  { hari: "party mix", acara: "TBA", jam: "TBA", foto: "" },
+  { hari: "Ladies Night",        acara: "-:-",        jam: "-:-", foto: "" },
+  { hari: "Party mix",      acara: "-:-",     jam: "-:-", foto: "" },
+  { hari: "hip hop mixtape",        acara: "-:-",       jam: "TBA", foto: "" },
+  { hari: "party mix", acara: "-:-", jam: "-:-", foto: "" },
 
 ];
